@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Bonjour, {{ name }} !</h1>
+    <div>
+        <!-- LE BOUTON PROFIL EST ICI -->
+        <a href="{{ url_for('profile') }}" class="btn btn-info text-white me-2">Mon Profil</a>
+        <a href="{{ url_for('logout') }}" class="btn btn-dark">Déconnexion</a>
+    </div>
+</div>
+
+<form action="/dashboard" method="POST" class="input-group mb-3 mt-4">
+    <input type="text" name="content" class="form-control" placeholder="Nouvelle tâche..." required>
+    <button type="submit" class="btn btn-primary">Ajouter</button>
+</form>
+
+<ul class="list-group">
+    {% for task in tasks %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span>
+                {{ task.content }}
+                <small class="text-muted ms-2" style="font-size: 0.8em;">({{ task.date_created.strftime('%d/%m %H:%M') }})</small>
+            </span>
+            <div>
+                <a href="{{ url_for('update', id=task.id) }}" class="btn btn-warning btn-sm me-1">Modifier</a>
+                <a href="{{ url_for('delete', id=task.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('Supprimer ?')">X</a>
+            </div>
+        </li>
+    {% else %}
+        <p class="text-muted">Aucune tâche pour le moment.</p>
+    {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card mt-5">
+            <div class="card-header bg-primary text-white">
+                <h3>Mon Profil</h3>
+            </div>
+            <div class="card-body">
+                
+                <form method="POST" action="{{ url_for('profile') }}">
+                    <div class="mb-3">
+                        <label class="form-label">Nom d'utilisateur</label>
+                        <input type="text" name="username" class="form-control" value="{{ current_user.username }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Nouveau mot de passe</label>
+                        <input type="password" name="password" class="form-control" placeholder="Laisser vide pour ne pas changer">
+                        <div class="form-text">Ne remplissez que si vous voulez changer le mot de passe.</div>
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100">Enregistrer les modifications</button>
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary w-100 mt-2">Retour au Dashboard</a>
+                </form>
+
+                <hr class="my-4">
+
+                <h5 class="text-danger">Zone de Danger</h5>
+                <a href="{{ url_for('delete_account') }}"
+                   class="btn btn-outline-danger w-100"
+                   onclick="return confirm('Êtes-vous CERTAIN de vouloir supprimer votre compte ? C\'est définitif.')">
+                   Supprimer mon compte
+                </a>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
